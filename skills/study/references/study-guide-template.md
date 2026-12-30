@@ -77,7 +77,7 @@ sequenceDiagram
 
 ## 4. Key Design Decisions & Trade-Offs
 
-Repeat for the 3–7 most impactful decisions observed in the codebase. Clearly label whether rationale is **documented** or **inferred from code**.
+Repeat for the 3–7 most impactful decisions observed in the codebase. Clearly label whether rationale is **documented** or **inferred from code**. *(If `.rederive/log.md` recorded any `better idea:` entries, surface them under **When to revisit**.)*
 
 ### Decision 1: <Short Decision Title>
 - **What was chosen:** <Concrete choice with file reference(s)>
@@ -101,7 +101,7 @@ Repeat for the 3–7 most impactful decisions observed in the codebase. Clearly 
 
 ## 6. Tailored Learning Roadmap
 
-Focus only on concepts that directly unlock understanding of *this* codebase.
+Focus only on concepts that directly unlock understanding of *this* codebase. *(If `.rederive/log.md` exists, prioritize its `struggled with:` and `did ok:` topics in Tier 1.)*
 
 ### Tier 1 — Learn First (To Confidently Explain This App Today)
 1. **<Concept>** — *Why it matters here:* <Tie to specific feature/file>. *Key question to be able to answer:* <...>
