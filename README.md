@@ -10,6 +10,9 @@ Founder-ready, plain-English technical studies saved directly to a project's `do
 - **Full Project Studies** (`docs/study/project-study.md`): Tech stack rationale, Mermaid architecture & data flow diagrams, design decisions & trade-offs, project glossary, and a tailored learning roadmap.
 - **AI Change / Commit Explainers** (`docs/study/changes/`): Plain-English breakdowns of what an AI agent or commit just built, why, and what risks to watch.
 - **Interactive Modes**: Guided walkthroughs, trade-off workshops, Q&A, and "explain it back" defense drills.
+- **Cross-Platform Repo Mapper** ([`skills/study/scripts/repo_map.py`](./skills/study/scripts/repo_map.py)): Optional zero-dependency Python 3 script (macOS, Linux, Windows) that maps manifests, import graphs (shared core vs. orchestrators), and turning-point/largest git commits in one fast read-only pass.
+- **Read-Only Safety Guardrails**: Treats all repo content as study material (never executable instructions), never runs target repo code/install scripts, and writes only inside `docs/study/`.
+- **Works Alongside [`rederive`](https://github.com/EricJujianZou/rederive)**: Automatically picks up `.rederive/log.md` to target your weak spots in the Learning Roadmap and Defense Drills while never reading or spoiling `.rederive/map.md`.
 
 ---
 
@@ -46,10 +49,20 @@ mkdir -p <your-project>/.agents/skills
 cp -r ~/agy-skills/skills/study <your-project>/.agents/skills/study
 ```
 
+> **Note:** Python 3 is optional—if installed, `study` automatically uses `scripts/repo_map.py` (with `python3 -I` / `python -I`) for faster, deeper mapping on large repos; otherwise it falls back cleanly to direct file and git inspection.
+
 ---
 
 ## Using the Skill
 
-- **Automatic**: Ask naturally (e.g., *"Study this project's tech stack and design decisions"*, *"Run a feasibility study for a billing module"*, or *"Explain what the last commit changed and why"*).
+- **Automatic**: Ask naturally (e.g., *"Run a feasibility study for a billing module"*, *"Write a project study guide for this tech stack and architecture"*, or *"Explain what the last commit changed and why"*).
 - **Explicit**: Type `/study` in the Antigravity App, IDE, or `agy` CLI.
 - **Reload without restarting (`agy` CLI)**: Run `/skills reload`.
+
+### Pairing `study` with `rederive`
+
+Use **`study`** for pre-build clarity, commit explainers, stack/cost trade-offs, and shareable team/investor playbooks, and **`rederive`** for blind Socratic first-principles practice on internal code mechanisms:
+
+1. **Before building:** Run `/study` (Pre-Build Feasibility Study) to evaluate options and lock a Ready-to-Build Brief.
+2. **During build:** Run `/study` (Change / Commit Study) on AI-generated commits/PRs to track architectural impact and new dependencies.
+3. **Deep mastery / interview prep:** Run `/rederive` *before* reading a Full Project Study so explanations don't spoil your derivation, then run `/study`—it will automatically read `.rederive/log.md` (without touching `.rederive/map.md`) to turn your logged weak spots into Tier 1 roadmap topics, Focused Topic Studies, and targeted Defense Drills.
