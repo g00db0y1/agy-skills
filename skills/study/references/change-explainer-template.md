@@ -1,6 +1,6 @@
 # Change / Commit Explainer Template
 
-Use this structure for `docs/study/changes/YYYY-MM-DD-<short-slug>.md` when explaining recent AI-generated changes, commits, diffs, or pull requests.
+Use this structure for `docs/study/changes/YYYY-MM-DD-<short-slug>.md` when explaining recent AI-generated changes, commits, diffs, or pull requests—and checking whether they meet a high quality bar.
 
 ```markdown
 # Change Study: <Short Title of What Changed>
@@ -37,12 +37,15 @@ Use this structure for `docs/study/changes/YYYY-MM-DD-<short-slug>.md` when expl
 
 ---
 
-## 4. Risks, Trade-Offs & Things to Watch
+## 4. Taste & Quality Check (Solid vs. Push Back)
 
-- **New dependencies or external services:** <None, or list what was added and why>
-- **Trade-offs / shortcuts taken:** <Any assumptions, edge cases, or tech debt introduced>
-- **What could break or need attention later:** <Practical watch-outs>
-- **Questions worth asking your AI agent or engineer next:**
+Evaluate whether this delivery feels production-grade or left demo-grade shortcuts:
+
+- **What was done well:** <Clean patterns, safeguards, or polish observed>
+- **Shortcuts, edge cases, or risks to watch:**
+  - *New dependencies / external services:* <None, or list what was added and why>
+  - *Gaps vs. a "great" implementation:* <Missing validation, error states, tests, security checks, or perf watch-outs>
+- **High-taste follow-ups to ask your AI agent or engineer next:**
   1. ...
   2. ...
 

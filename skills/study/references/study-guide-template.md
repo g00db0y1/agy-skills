@@ -1,21 +1,21 @@
-# Project Study Guide Template
+# Project Study Guide & Taste Audit Template
 
-Use this structure for `docs/study/project-study.md`. Adapt headings and depth to the actual codebase—omit empty boilerplate and ground every claim in verified files.
+Use this structure for `docs/study/project-study.md`. Ground every claim in verified repository files and current engineering research—omit empty boilerplate.
 
 ```markdown
 # Project Study Guide: <Project Name>
 
 > **Last updated:** YYYY-MM-DD  
 > **Scope:** <Full repository / specific app or package>  
-> **Goal:** Understand how <Project Name> works under the hood and be able to clearly explain and defend its tech stack and design decisions.
+> **Goal:** Understand how <Project Name> works, why its tech decisions were made, and how to elevate its technical quality and taste.
 
 ---
 
 ## 1. Executive Mental Model
 
 - **What this project does (plain English):** <2–3 sentences describing the product and who uses it.>
-- **Everyday analogy:** <A concrete real-world analogy mapping the major pieces—e.g., storefront, kitchen, ledger, receptionist.>
-- **30-second technical pitch:** <How to summarize the architecture in 2–3 confident sentences to an engineer, co-founder, or investor.>
+- **Everyday analogy:** <Concrete real-world analogy mapping the major pieces.>
+- **30-second technical pitch:** <How to summarize the architecture confidently to an engineer, co-founder, or investor.>
 
 ---
 
@@ -30,7 +30,7 @@ Use this structure for `docs/study/project-study.md`. Adapt headings and depth t
 | Hosting / Infra | ... | ... | ... (vs. ...) | "..." |
 | Key Libraries | ... | ... | ... | "..." |
 
-*Evidence:* `<list key config/manifest files inspected, e.g., package.json, next.config.ts, prisma/schema.prisma>`
+*Evidence:* `<manifest/config files inspected>`
 
 ---
 
@@ -71,7 +71,6 @@ sequenceDiagram
 | Path | Responsibility | Plain-English Role |
 | :--- | :--- | :--- |
 | `src/...` | ... | ... |
-| `...` | ... | ... |
 
 ---
 
@@ -84,14 +83,29 @@ Repeat for the 3–7 most impactful decisions observed in the codebase. Clearly 
 - **Why it makes sense here:** <Documented or inferred rationale>
 - **Alternatives not chosen:** <1–2 realistic alternatives>
 - **Trade-offs & risks:** <What this choice costs or limits>
-- **When to revisit:** <Clear trigger—e.g., scale, team size, compliance, feature need>
+- **When to revisit:** <Clear trigger—scale, team size, compliance, feature need>
 - **How to defend it:**
   > *If asked: "<Likely tough question from an engineer or stakeholder>"*  
   > *Answer: "<Clear, honest 2–3 sentence explanation>"*
 
 ---
 
-## 5. Project Glossary
+## 5. Technical Taste & Quality Bar Audit
+
+Compare the current codebase against what best-in-class products do—so you know what to keep and what to push your AI agent or engineers to elevate:
+
+- **What is already high-taste / solid:**
+  - <Concrete strength with file reference>
+- **Where quality is currently demo-grade or fragile (Mediocre → Great upgrades):**
+
+| Area | Current State in Repo | What "Great" Looks Like | Impact on Your Vision | High-Taste Prompt to Ask Next |
+| :--- | :--- | :--- | :--- | :--- |
+| e.g., Error & Empty States | Raw error strings in UI (`path`) | Friendly recovery UI + retry | Builds user trust | "..." |
+| ... | ... | ... | ... | "..." |
+
+---
+
+## 6. Project Glossary
 
 | Term | Plain-English Meaning | Analogy | Where It Appears Here |
 | :--- | :--- | :--- | :--- |
@@ -99,22 +113,22 @@ Repeat for the 3–7 most impactful decisions observed in the codebase. Clearly 
 
 ---
 
-## 6. Tailored Learning Roadmap
+## 7. Tailored Learning Roadmap (Building Deeper Taste)
 
-Focus only on concepts that directly unlock understanding of *this* codebase.
+Focus only on concepts that directly sharpen your judgment on *this* codebase.
 
-### Tier 1 — Learn First (To Confidently Explain This App Today)
-1. **<Concept>** — *Why it matters here:* <Tie to specific feature/file>. *Key question to be able to answer:* <...>
+### Tier 1 — Learn First (To Confidently Explain & Direct This App Today)
+1. **<Concept>** — *Why it matters here:* <Tie to specific feature/file>. *Taste question to master:* <...>
 
 ### Tier 2 — Learn Next (As Features & Users Grow)
-1. **<Concept>** — *Why it matters here:* <Tie to scaling, security, or upcoming complexity>.
+1. **<Concept>** — *Why it matters here:* <Tie to scaling, security, or UX polish>.
 
 ### Tier 3 — Optional Deep Dives
 1. **<Concept>** — *Why it matters here:* <Useful when debugging or optimizing>.
 
 ---
 
-## 7. My Notes & Open Questions
+## 8. My Notes & Open Questions
 
 <!-- Preserved across future updates of this study guide -->
 - ...

@@ -1,157 +1,145 @@
 ---
 name: study
-description: Run plain-English, founder-ready technical studies stored in the project's docs/ folder—both BEFORE building (pre-build feasibility & options studies to turn a rough project or module idea into clear technical requirements, architecture options, hidden gotchas, and a build brief) and AFTER/DURING building (inspecting a codebase or recent AI changes to explain tech stack rationale, architecture and data flow diagrams, design decisions and trade-offs, a project glossary, and a tailored learning roadmap)—followed by interactive walkthroughs, trade-off workshops, Q&A, and defense drills. Use automatically whenever the user wants to study, research, clarify, learn, understand, explain, or defend an idea, planned module, existing tech stack, architecture, design decisions, or recent AI-generated changes, or explicitly invokes the "study" skill.
+description: >-
+  A founder-first technical research and taste-building skill stored in the
+  project's docs/ folder. Actively researches the technologies, best-in-class
+  patterns, benchmarks, tools, and engineering standards needed to turn a rough
+  vision or planned module into a great product—even when the founder starts
+  with zero technical background—so their technical taste grows and they can
+  direct AI coding agents or engineers to deliver a higher-quality result. Also
+  inspects existing codebases and recent AI-generated changes to explain tech
+  stack rationale, architecture, trade-offs, quality gaps, and next learning
+  steps, followed by interactive taste workshops, walkthroughs, and defense
+  drills. Use automatically whenever the user wants to research technology for
+  an idea or module, raise their technical taste/standards, study or understand
+  a project's stack or architecture, or evaluate/explain AI-generated code, or
+  explicitly invokes the "study" skill.
 ---
-# Study Skill
 
-Bridge the gap between **product vision** and **technical clarity** across the entire lifecycle:
+# Study Skill (Technical Research & Founder Taste)
 
-- **Before building (Pre-Build Feasibility Study):** Act like an independent engineering study commissioned before buying infrastructure—help a founder turn a rough project or module idea into clear technical building blocks, side-by-side options, hidden gotchas, and a confident, ready-to-build blueprint.
-- **During & after building (Project, Topic & Change Studies):** Turn any existing codebase or recent AI-generated changes into grounded study guides so founders, builders, and non-technical teammates **genuinely understand** how the system works and **confidently explain and defend** its tech stack and design decisions.
+This is **primarily a research skill** built for founders and non-technical builders working with AI coding agents or engineers.
+
+Its mission:
+1. **Research what technology a vision actually needs**—starting from zero technical background, using live web/ecosystem research and (when applicable) deep codebase inspection.
+2. **Raise the founder's technical taste**—show what separates *mediocre, demo-grade software* from *polished, durable, category-leading software*, using real-world benchmarks and concrete quality signals.
+3. **Turn understanding into better delivery**—translate research into clear decisions, plain-English explanations, and **high-taste direction briefs/prompts** that push AI coding agents and engineers to deliver a noticeably better version of the founder's vision.
 
 ---
 
 ## Core Principles
 
-1. **Evidence First, Never Guess**
-   - For existing codebases or new modules inside an existing project, always inspect the actual repository before writing explanations or recommendations.
-   - Cite real files, configs, dependencies, and commits.
-   - Clearly distinguish **explicitly documented reasons** (READMEs, ADRs, comments, commits) from **inferred rationale** or **stated assumptions**.
+1. **Research-First & Current (Not Generic Advice)**
+   - Actively research the real technology landscape—current tools, managed services, architectural patterns, pricing/limit realities, and how top products solve the same problem.
+   - Use web search whenever researching technologies, comparing modern tools/vendors, checking current best practices, or benchmarking category leaders.
+   - When working inside an existing codebase, always inspect real files, manifests, configs, and git history before writing—never guess. Clearly separate **verified codebase facts**, **external research findings**, and **stated assumptions**.
 
-2. **Founder & Builder Voice (Accessible + Credible)**
-   - Write in plain English with concrete, everyday analogies—never leave technical jargon unexplained.
-   - Focus on *why* choices exist, *what alternatives were traded off*, *what risks or hidden traps to watch*, and *how to explain each decision clearly* to engineers, investors, or teammates.
-   - Real technical credibility comes from honesty: surface shortcuts, cost cliffs, vendor lock-in, scaling limits, and "unknown unknowns" up front.
+2. **Zero Prior Tech Knowledge Assumed — High Taste Built**
+   - Never expect the founder to know technical names up front. Start from *what they want the user to experience* and uncover the underlying technologies for them.
+   - **Rule of Zero Unexplained Jargon**: Every technical term gets a plain-English meaning + everyday analogy and is added to the Glossary.
+   - **Always Teach the Quality Bar ("Mediocre vs. Great")**: Don't just explain what a technology *is*—show what a lazy/default implementation looks like vs. what a high-taste, production-grade implementation looks like, so the founder develops sharp judgment.
 
 3. **Always Store in `docs/`**
    - Check the project root for a `docs/` folder. **If `docs/` does not exist, create it.**
    - Save study outputs under `docs/study/`:
-     - Pre-build feasibility / options studies: `docs/study/feasibility/YYYY-MM-DD-<short-slug>.md`
-     - Main living project study guide: `docs/study/project-study.md`
-     - Change / commit / PR explainers: `docs/study/changes/YYYY-MM-DD-<short-slug>.md`
-     - Focused subsystem deep-dives (optional): `docs/study/topics/<short-slug>.md`
-     - Index (create/update when 2+ study files exist): `docs/study/README.md`
-   - If a target study file already exists, read it first and update it in place—**preserve any user-written notes** (e.g., `## My Notes`, `## Founder Notes`).
+     - **Vision / Technology / Pre-Build Research** (primary mode): `docs/study/research/YYYY-MM-DD-<short-slug>.md`
+     - **Existing Project Study & Taste Audit**: `docs/study/project-study.md`
+     - **AI Change / Commit Explainer**: `docs/study/changes/YYYY-MM-DD-<short-slug>.md`
+     - **Focused Technology / Topic Research**: `docs/study/topics/<short-slug>.md`
+     - **Index** (create/update when 2+ study files exist): `docs/study/README.md`
+   - If a target file already exists, read it first and update it in place—**preserve any user-written notes** (e.g., `## Founder Notes`, `## My Notes`).
 
-4. **Hybrid Delivery (Document + Interactive Clarification & Coaching)**
-   - Put the full structured reference in `docs/study/`.
-   - In chat, deliver a concise executive summary with clickable links to the created/updated files—do not paste the entire document verbatim.
-   - End every study session with actionable interactive next steps tailored to the mode.
+4. **Hybrid Delivery (Living Research Doc + Interactive Taste & Clarification)**
+   - Put the full structured research study in `docs/study/`.
+   - In chat, deliver a crisp executive summary with clickable links to the created/updated files—do not dump the whole document verbatim.
+   - End every study by offering concrete interactive next steps (Taste Calibration Workshop, Options Stress-Test, Finalizing High-Taste AI Prompts, Guided Walkthrough, or Defense Drill).
 
 ---
 
-## Step 1: Determine Study Mode
+## Step 1: Pick the Right Research Mode
 
-Inspect the user's request and pick the matching mode (or combine them if requested):
+Inspect the user's prompt and choose the matching mode (combining modes if helpful):
 
 | Mode | When to Use | Primary Output |
 | :--- | :--- | :--- |
-| **Pre-Build Feasibility Study** | User has an idea for a new project or a new module/feature and wants technical clarity, options, risks, and architecture guidance *before* building | `docs/study/feasibility/YYYY-MM-DD-<slug>.md` |
-| **Full Project Study** | User wants to study, understand, or explain an existing project end-to-end | `docs/study/project-study.md` |
-| **Change / Commit Study** | User asks what an AI agent, commit, diff, or PR just built and why | `docs/study/changes/YYYY-MM-DD-<slug>.md` (and refresh `project-study.md` if stack/architecture shifted) |
-| **Focused Topic Study** | User asks about one existing subsystem (e.g., auth, database, deployment, state) | `docs/study/topics/<slug>.md` (linked from `project-study.md` / `README.md`) |
+| **Vision & Technology Research** *(primary)* | Founder has an idea, planned module, or desired product capability and needs to research what technologies exist, what "great" looks like, and which path to choose before building | `docs/study/research/YYYY-MM-DD-<slug>.md` |
+| **Focused Tech / Topic Research** | Founder wants to understand one unfamiliar technology category or subsystem (e.g., realtime sync, payments, search, auth, AI agents, caching) to build intuition and taste | `docs/study/topics/<slug>.md` |
+| **Existing Project Study & Taste Audit** | Founder wants to understand an existing codebase's stack, architecture, trade-offs, and where its technical quality can be elevated | `docs/study/project-study.md` |
+| **AI Change / Commit Study** | Founder wants to understand what an AI agent, commit, diff, or PR just built, why, and whether it meets a high quality bar | `docs/study/changes/YYYY-MM-DD-<slug>.md` |
 
-If the user is asking for a **Full Project / Change / Topic Study** and the current workspace has no project files (and no repo/path was named), ask which project or directory they want to study first. For a **Pre-Build Feasibility Study** on a brand-new idea, no existing code is required—save under `docs/study/feasibility/` in the current workspace (creating `docs/` if needed).
-
----
-
-## Step 2: Gather Context (By Mode)
-
-### Path A — Pre-Build Feasibility Study (Idea → Technical Clarity)
-
-Treat this like an infrastructure feasibility study before procurement:
-
-1. **Check for existing project context**:
-   - If working inside an existing repo (building a new module/feature), inspect its manifests, configs, architecture, database, auth, and hosting first so every proposed option integrates cleanly with what already exists.
-2. **Clarify the idea before committing to a blueprint**:
-   - If the idea is high-level or underspecified, ask **3–5 crisp, plain-English scoping questions** first (use `ask_question` when helpful) covering only what genuinely changes the technical recommendation:
-     - Who uses it and what is the core outcome?
-     - Expected scale, budget sensitivity, and speed-to-launch priority?
-     - Must-have constraints (real-time, offline, payments, auth/roles, third-party integrations, compliance/privacy)?
-     - Build-vs-buy comfort (prefer managed SaaS/APIs vs. owning everything in-house)?
-   - If the user says "just draft a study first" or already gave rich context, proceed immediately and list explicit assumptions + open decisions to confirm afterward.
-3. **Research & evaluate options**:
-   - Break the idea down into its underlying **technical building blocks** (what capabilities are required, what's needed for v1 vs. later).
-   - Compare **2–4 realistic options** (e.g., Lean/Managed MVP vs. Balanced Standard vs. Custom/High-Scale, or Build vs. Buy) with honest cost, speed, complexity, scaling, and lock-in trade-offs.
-   - Identify **hidden gotchas / "unknown unknowns"** (edge cases, security/privacy traps, pricing cliffs, operational headaches) that non-technical founders rarely anticipate before building.
-   - Use web search only when up-to-date pricing, API capabilities, or library trade-offs actually matter to the decision.
-
-### Path B — Existing Project, Change, or Topic Study
-
-Gather grounded evidence from the codebase before writing:
-
-1. **Map the repository structure**: top-level directories, entry points, `README.md`, existing `docs/` or ADRs.
-2. **Inspect the tech stack**:
-   - Dependency manifests (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `Gemfile`, etc.).
-   - Framework & infra configs (`next.config.*`, `vite.config.*`, `tsconfig.json`, `vercel.json`, `Dockerfile`, `docker-compose.*`, `.github/workflows/*`, `.env.example`).
-3. **Trace the architecture & data flow**:
-   - Identify user-facing entry points, API routes/handlers, business logic, database schemas/migrations, auth layer, and external services.
-   - Trace 1–3 core end-to-end user journeys from UI/input to persistence and back.
-4. **Inspect recent changes (for Change Study or recent context)**:
-   - Run read-only git checks (`git status`, `git diff`, `git log -n 10 --oneline`, or `git show <commit>`).
+For **Vision / Technology Research** or **Focused Tech Research**, no existing code is required—save under `docs/study/` in the current workspace (creating `docs/` if needed). For **Existing Project** or **Change Studies**, if the workspace has no project files and no repo/path was named, ask which project to inspect first.
 
 ---
 
-## Step 3: Write the Study Material in `docs/study/`
+## Step 2: Research & Clarify (By Mode)
 
-Load the matching reference template before drafting so sections stay thorough and consistent:
+### Path A — Vision, Module, or Technology Research (Primary Mode)
 
-- **Pre-Build Feasibility Study**: read [feasibility-study-template.md](./references/feasibility-study-template.md).
-- **Full Project Study**: read [study-guide-template.md](./references/study-guide-template.md).
-- **Change / Commit Study**: read [change-explainer-template.md](./references/change-explainer-template.md).
+Act like an independent technical research partner commissioned before building infrastructure:
 
-### Required Coverage Checklist
+1. **Inspect existing codebase first (if inside a repo)**:
+   - Read manifests, configs, architecture, database, auth, and hosting so all researched options integrate cleanly with what already exists.
+2. **Clarify the vision & desired experience (only if underspecified)**:
+   - Ask **3–5 plain-English, non-technical questions** (use `ask_question` when helpful) focused on product vision, NOT tech buzzwords:
+     - What should the user experience feel like when this is *really* great?
+     - Who uses it and at roughly what scale for v1 vs. 12 months out?
+     - What matters most right now: shipping fast, keeping monthly costs low, maximum reliability, or full ownership/customization?
+     - Any real-world products whose speed, feel, or workflow you admire?
+   - If the user already gave clear context or says "research first," proceed immediately and list explicit assumptions + open decisions.
+3. **Conduct real, active research**:
+   - **Map required technical capabilities from scratch**: Break the vision into the concrete building blocks needed—even ones the founder didn't know existed (e.g., background jobs, webhooks, search indexing, idempotency, rate limiting, caching, observability).
+   - **Benchmark best-in-class products**: Research how top products in this category solve the same problem and *specifically* what technical choices make their experience feel great.
+   - **Research current tools & approaches** (use web search to verify current ecosystems, managed vs. self-hosted options, pricing cliffs, and trade-offs): Compare **2–4 realistic paths** (e.g., Lean/Managed MVP vs. Balanced Production Standard vs. Custom/High-Scale).
+   - **Define the Taste Bar ("Mediocre vs. Great")**: For the 3–6 layers that matter most to the user's experience, explicitly contrast what a default/average AI-generated build does vs. what a high-taste, engineered build does.
+   - **Surface Hidden Gotchas & "Unknown Unknowns"**: Security, privacy, failure modes, edge cases, pricing surprises, vendor lock-in, and operational realities founders discover too late.
 
-- **For Pre-Build Feasibility Studies (`docs/study/feasibility/YYYY-MM-DD-<slug>.md`)**:
-  1. **Idea & Scope Summary** (goal, success criteria, constraints/assumptions, explicit v1 non-goals)
-  2. **Required Technical Building Blocks** (plain-English breakdown + analogies + v1 vs. later)
-  3. **Options Comparison Matrix** (2–4 realistic approaches compared on speed, cost, complexity, scale, lock-in, and best-fit conditions)
-  4. **Recommended Blueprint** (clear pick + 30-second pitch + clean Mermaid diagram showing integration with existing code if applicable)
-  5. **Hidden Gotchas & "Unknown Unknowns"** (security, edge cases, pricing/scaling traps, operational needs)
-  6. **Mini-Glossary** (plain-English meanings for any new technical terms introduced)
-  7. **Open Decisions Checklist** (decisions to sign off on before building, with recommended defaults)
-  8. **Ready-to-Build Brief** (concise handoff ready for an AI coding agent or engineer once approved)
+### Path B — Existing Project or Change Study (With Taste Audit)
 
-- **For Full Project Studies (`docs/study/project-study.md`)**:
-  1. **Executive Mental Model** (what it does, everyday analogy, 30-second technical pitch)
-  2. **Tech Stack Rationale** (role, why it fits vs. alternatives, 1–2 sentence talking point)
-  3. **Architecture & Data Flow** (Mermaid system overview + end-to-end user journey + codebase map)
-  4. **Design Decisions & Trade-Offs** (3–7 grounded decisions with pros/cons, risks, when to revisit, and "how to defend it" Q&A)
-  5. **Project Glossary** (plain-English definitions + analogies mapped to actual files)
-  6. **Tailored Learning Roadmap** (Tier 1/2/3 concepts tied directly to files/features in this repo)
-
-### Writing Quality Checklist
-
-Before finishing the file(s), verify:
-- [ ] `docs/study/` exists and files are saved cleanly inside `docs/`.
-- [ ] Every existing tech claim, file path, and flow was verified directly in the repo; assumptions for planned ideas are labeled explicitly.
-- [ ] No unexplained technical jargon remains; key terms are defined in the Glossary.
-- [ ] Every Mermaid diagram uses valid syntax (5–12 readable nodes, quoted labels when containing parentheses or special characters like `db["PostgreSQL (Neon)"]`).
-- [ ] Each major option or decision includes honest trade-offs and a clear "how to explain it" summary.
+1. **Inspect the real codebase**:
+   - Map top-level structure, `README.md`, manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.), configs (`next.config.*`, `vite.config.*`, `Dockerfile`, `vercel.json`, schemas/migrations, CI), entry points, and 1–3 core end-to-end user journeys.
+   - For Change Studies, inspect `git status`, `git diff`, `git log -n 10 --oneline`, or `git show <commit>`.
+2. **Research against modern standards**:
+   - Compare the project's actual stack and implementation patterns against current best practices (using web search when checking modern alternatives, security practices, or deprecation risks).
+   - Identify both **what is well-chosen** and **where technical taste/quality can be raised** (e.g., fragile error handling, missing validation, poor loading states, scaling bottlenecks, or unnecessary complexity).
 
 ---
 
-## Step 4: Deliver Summary & Offer Interactive Modes
+## Step 3: Write the Research Study in `docs/study/`
+
+Load the matching reference template before drafting:
+
+- **Vision / Technology / Pre-Build Research**: read [research-study-template.md](./references/research-study-template.md).
+- **Existing Project Study & Taste Audit**: read [study-guide-template.md](./references/study-guide-template.md).
+- **AI Change / Commit Study**: read [change-explainer-template.md](./references/change-explainer-template.md).
+
+### Quality Checklist Before Saving
+
+Verify every generated study meets these bars:
+- [ ] Saved cleanly under `docs/study/` (creating `docs/` if missing) and indexed in `docs/study/README.md` when 2+ study files exist.
+- [ ] Written so a non-technical founder with zero prior knowledge of the technology can follow effortlessly—no unexplained jargon.
+- [ ] Includes concrete **Taste Benchmarks ("Mediocre vs. Great")** and **actionable standards/prompts** the founder can use to steer an AI coding agent or engineer toward a better build.
+- [ ] Grounded in real, current research (and verified repo file paths when code exists); assumptions are labeled explicitly.
+- [ ] Every Mermaid diagram uses valid syntax (5–12 readable nodes, quoted labels containing parentheses or special characters like `db["PostgreSQL (Neon)"]`).
+- [ ] Honest about trade-offs, cost cliffs, risks, and when a decision should be revisited.
+
+---
+
+## Step 4: Summarize & Offer Interactive Taste-Building Follow-Ups
 
 After writing/updating the files in `docs/study/`:
 
-1. Give a crisp, high-level summary in chat highlighting:
-   - Where the study was saved (with clickable file links).
-   - The 3–5 most important takeaways (for feasibility studies: the recommended option, top trade-off, and biggest hidden gotcha; for project studies: stack, architecture, and key risks).
-   - Any open decisions that need founder sign-off.
-2. Invite the user into **interactive mode**:
-   - **For Pre-Build Feasibility Studies**:
-     1. **Options Workshop**: Debate or stress-test any option (*"What if we cut budget?"*, *"What if we want zero vendor lock-in?"*) and refine the study.
-     2. **Lock Decisions & Finalize Build Brief**: Walk through the open decisions one by one, mark the study **Approved**, and tighten the Ready-to-Build Brief so an AI agent or engineer can build it cleanly.
-     3. **Defense Drill**: Practice pitching and defending this planned architecture to a co-founder, engineer, or investor.
-   - **For Project / Change / Topic Studies**:
-     1. **Guided Walkthrough**: Teach one module at a time in bite-sized lessons with quick comprehension check-ins.
-     2. **Defense Drill ("Explain It Back")**: Practice answering 2–3 realistic questions an engineer, investor, or teammate would ask, with constructive coaching and refined phrasing.
-     3. **Deep Dive / Q&A**: Zoom into any specific file, library, recent change, or learning roadmap topic.
+1. Give a concise executive summary in chat with:
+   - Clickable link(s) to the saved study file(s).
+   - The 3–5 sharpest research takeaways (what technologies are needed, the recommended approach, the biggest taste upgrade that separates "great" from "average," and the top hidden gotcha).
+   - Open decisions needing founder sign-off (if any).
+2. Offer tailored interactive follow-up modes:
+   - **Taste Calibration Workshop**: Walk through 2–3 key UX/architecture quality bars side-by-side so the founder builds sharp intuition for what to demand from AI agents or engineers.
+   - **Options & Constraint Stress-Test**: Adjust budget, timeline, scale, or lock-in priorities live and update the research doc.
+   - **Generate High-Taste AI Build Prompts**: Lock in open decisions, mark the study **Approved**, and output crisp, ready-to-paste direction prompts for an AI coding agent.
+   - **Guided Walkthrough / Defense Drill**: Teach one technology layer at a time with check-ins, or practice explaining and defending the choices to engineers, co-founders, or investors.
 
 ### Running Interactive Modes
 
-- **Options Workshop**: Adjust recommendations live as the founder shifts constraints (budget, timeline, compliance, team skills) and update `docs/study/feasibility/...` so the document stays the single source of truth.
-- **Guided Walkthrough**: Teach one concept per turn (short, structured, analogy + concrete example), then ask one lightweight check-in question or offer to advance.
-- **Defense Drill**: Ask one realistic stakeholder/engineer question at a time (*"Why Option B instead of A?"*, *"What breaks first at 10x scale?"*, *"How is user data protected?"*). Highlight what the founder nailed, fill gaps gently, and offer crisp reusable phrasing.
-- **Change Explainer Follow-Up**: Always connect code diffs back to product behavior ("what changed for the user") and architectural impact ("did this add a new dependency, pattern, or risk?").
+- **Taste Calibration Workshop**: Pick one user-facing or structural layer at a time (e.g., search relevance, perceived speed, auth recovery, error handling). Contrast a lazy default implementation with a high-taste one, explain *why* users feel the difference, and ask the founder which standard they want for v1.
+- **Options Stress-Test**: Re-evaluate recommendations live as constraints change and update `docs/study/...` so the saved document remains the single source of truth.
+- **Defense Drill**: Ask one realistic engineer/investor/co-founder question at a time (*"Why this stack?"*, *"What breaks at 10x?"*, *"Why not build it in-house?"*), coach the founder's answer, and offer crisp reusable phrasing.

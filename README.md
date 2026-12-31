@@ -5,11 +5,12 @@ Reusable custom skills for Google Antigravity (Desktop App, `agy` CLI, Antigravi
 ## Included Skills
 
 ### `study` ([`skills/study/SKILL.md`](./skills/study/SKILL.md))
-Founder-ready, plain-English technical studies saved directly to a project's `docs/study/` folder:
-- **Pre-Build Feasibility & Options Studies** (`docs/study/feasibility/`): Turn a rough project or module idea into technical building blocks, side-by-side options, hidden gotchas, open decisions, and a ready-to-build brief before writing code.
-- **Full Project Studies** (`docs/study/project-study.md`): Tech stack rationale, Mermaid architecture & data flow diagrams, design decisions & trade-offs, project glossary, and a tailored learning roadmap.
-- **AI Change / Commit Explainers** (`docs/study/changes/`): Plain-English breakdowns of what an AI agent or commit just built, why, and what risks to watch.
-- **Interactive Modes**: Guided walkthroughs, trade-off workshops, Q&A, and "explain it back" defense drills.
+A **founder-first technical research and taste-building skill** that stores structured studies in a project's `docs/study/` folder:
+- **Vision & Technology Research** (`docs/study/research/` — primary mode): Even if you start with zero technical knowledge, actively researches what technologies your vision needs, how best-in-class products do it, what separates a **mediocre/demo-grade build** from a **high-taste/great build**, side-by-side options, hidden gotchas, and high-taste direction prompts for AI coding agents or engineers.
+- **Focused Tech / Topic Research** (`docs/study/topics/`): Deep-dive research on any unfamiliar technology category or subsystem to build sharp intuition fast.
+- **Existing Project Study & Taste Audit** (`docs/study/project-study.md`): Tech stack rationale, Mermaid architecture & data flow diagrams, design decisions & trade-offs, a **Technical Taste & Quality Bar Audit**, glossary, and a tailored learning roadmap.
+- **AI Change / Commit Explainers** (`docs/study/changes/`): Plain-English breakdowns of what an AI agent or commit just built, why, and a **Taste & Quality Check** showing what's solid vs. what to push back on.
+- **Interactive Modes**: Taste calibration workshops, options stress-testing, high-taste AI prompt generation, guided walkthroughs, and defense drills.
 
 ---
 
@@ -50,6 +51,6 @@ cp -r ~/agy-skills/skills/study <your-project>/.agents/skills/study
 
 ## Using the Skill
 
-- **Automatic**: Ask naturally (e.g., *"Study this project's tech stack and design decisions"*, *"Run a feasibility study for a billing module"*, or *"Explain what the last commit changed and why"*).
+- **Automatic**: Ask naturally (e.g., *"Research the technologies I need to make a fast collaborative workspace and raise my taste before building"*, *"Study this project's stack and audit where quality can be elevated"*, or *"Explain what the last commit changed and check if it cut corners"*).
 - **Explicit**: Type `/study` in the Antigravity App, IDE, or `agy` CLI.
 - **Reload without restarting (`agy` CLI)**: Run `/skills reload`.
